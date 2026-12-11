@@ -1,5 +1,5 @@
 import { requireSelf, requireLeagueRole } from '@/lib/auth';
-import { createClient } from '@supabase/supabase-js';
+import supabase from '@/lib/supabaseAdmin';
 import { NextResponse } from 'next/server';
 import { normalizeRosterPositions } from '@/lib/rosterSlots';
 import { consumeQuota, attachQuotaToLeague, refundQuota } from '@/lib/leagueQuota';
@@ -7,11 +7,6 @@ import { validateDraftTime, draftSlotDbError } from '@/lib/draftSlots';
 import { validateSeasonDates } from '@/lib/startScoringOptions';
 import { TRADE_DEADLINE_OPTIONS, NO_TRADE_DEADLINE, isAllowedTradeDeadline } from '@/lib/tradeDeadline';
 import { MAX_STAT_CATEGORIES, statCategoriesError } from '@/lib/statCategories';
-
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY
-);
 
 // 依固定順序排列 Roster Positions，並把舊鍵 'Minor' 統一成 'NA'（讀寫都經過這裡）
 const sortRosterPositions = normalizeRosterPositions;

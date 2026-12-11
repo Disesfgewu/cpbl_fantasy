@@ -1,6 +1,6 @@
 import { requireSelf } from '@/lib/auth';
 import { NextResponse } from 'next/server';
-import supabase from '@/lib/supabaseServer';
+import supabase from '@/lib/supabaseAdmin';
 import { addTaiwanDays, getTaiwanDateString } from '@/lib/taiwanDate';
 import { checkEliminatedStatus } from '@/lib/checkEliminated';
 import { syncRosterForward } from '@/lib/rosterSync';
