@@ -1,4 +1,4 @@
-import supabase from '@/lib/supabaseServer'
+import supabase from '@/lib/supabaseAdmin'
 import { friendlyError } from '@/lib/apiError'
 
 async function fetchAll(table, columns, whereFn = null) {
